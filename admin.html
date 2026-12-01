@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração | VP Multimarcas</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>VP<span>Multimarcas</span></h1>
+
+        <nav>
+            <a href="index.html">Voltar para loja</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="painel">
+
+            <div class="painel-topo">
+                <div>
+                    <h2>Painel administrativo</h2>
+                    <p>Gerencie os produtos da sua loja.</p>
+                </div>
+
+                <button id="btnNovoProduto">+ Novo produto</button>
+            </div>
+
+            <div class="pesquisa">
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar produto pelo nome..."
+                >
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Marca</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaProdutos">
+                        <tr>
+                            <td colspan="7">Carregando produtos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="modalProduto">
+
+        <form id="formProduto">
+
+            <h2 id="tituloModal">Novo produto</h2>
+
+            <input type="hidden" id="id">
+
+            <label for="nome">Nome do produto</label>
+            <input type="text" id="nome" required>
+
+            <label for="categoria">Categoria</label>
+            <input type="text" id="categoria" required>
+
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" required></textarea>
+
+            <label for="marca">Marca</label>
+            <input type="text" id="marca" required>
+
+            <label for="preco">Preço</label>
+            <input type="number" id="preco" min="0" step="0.01" required>
+
+            <label for="quantidade">Quantidade</label>
+            <input type="number" id="quantidade" min="0" step="1" required>
+
+            <label for="url_imagem">URL da imagem</label>
+            <input type="url" id="url_imagem" required>
+
+            <label for="data_lancamento">Data de lançamento</label>
+            <input type="date" id="data_lancamento">
+
+            <label for="condicao">Condição</label>
+            <select id="condicao" required>
+                <option value="">Selecione</option>
+                <option value="Novo">Novo</option>
+                <option value="Usado">Usado</option>
+            </select>
+
+            <label for="destaque">Produto em destaque?</label>
+            <select id="destaque">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select>
+
+            <div class="botoes-modal">
+                <button type="button" id="btnCancelar">Cancelar</button>
+                <button type="submit">Salvar produto</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
